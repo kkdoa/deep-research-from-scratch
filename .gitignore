@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+pytest-cache-files-*/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# LangGraph
+.langgraph_api/
+
+# Runtime output
+reports/
+tests/_artifacts/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

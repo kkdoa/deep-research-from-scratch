@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从零构建的深度研究工作台：澄清范围、并行研究、撰写带引用的报告。">
+  <meta name="color-scheme" content="light">
+  <title>Deep Research · 深研工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23152e26'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23f1e9d8' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23e85d34'/%3E%3Cpath d='M44 44l10 10' stroke='%23f1e9d8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css?v=0.3.0">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="研究控制面板">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 56 56" fill="none">
+            <circle cx="25" cy="25" r="15" stroke="currentColor" stroke-width="2.2"/>
+            <circle cx="25" cy="25" r="6" fill="#e85d34"/>
+            <path d="M36 36l10 10" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M17 11c-4 2-7 5-9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <p class="brand-kicker">LANGCHAIN RECREATION</p>
+          <p class="brand-name">Deep Research</p>
+          <p class="brand-sub">从零构建的深度研究工作台</p>
+        </div>
+      </div>
+
+      <button id="new-research" type="button" class="new-research">
+        <span class="plus" aria-hidden="true">+</span>
+        <span>新建研究</span>
+        <kbd>N</kbd>
+      </button>
+
+      <section class="side-section workflow-section">
+        <div class="side-label">研究流程 <span>3 PHASES</span></div>
+        <ol class="workflow" id="workflow">
+          <li data-stage="scope">
+            <span class="step-index">01</span>
+            <span class="step-copy"><strong>界定范围</strong><small>澄清需求 · 生成简报</small></span>
+            <span class="step-dot" aria-hidden="true"></span>
+          </li>
+          <li data-stage="research">
+            <span class="step-index">02</span>
+            <span class="step-copy"><strong>并行研究</strong><small>检索 · 阅读 · 交叉验证</small></span>
+            <span class="step-dot" aria-hidden="true"></span>
+          </li>
+          <li data-stage="write">
+            <span class="step-index">03</span>
+            <span class="step-copy"><strong>撰写报告</strong><small>综合证据 · 标注来源</small></span>
+            <span class="step-dot" aria-hidden="true"></span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="side-section">
+        <div class="side-label">运行环境 <span>RUNTIME</span></div>
+        <div class="runtime-card">
+          <div class="runtime-row"><span>主模型</span><code id="model-label">—</code></div>
+          <div class="runtime-row"><span>检索</span><code id="search-label">—</code></div>
+          <div class="runtime-row"><span>输出</span><code id="mode-label">—</code></div>
+        </div>
+        <div id="runtime-warning" class="runtime-warning hidden" role="status"></div>
+      </section>
+
+      <section class="side-section recent-section">
+        <div class="side-label">
+          <span>最近报告 <span class="count-badge" id="report-count">0</span></span>
+          <button id="refresh-reports" type="button" class="icon-button" title="刷新最近报告" aria-label="刷新最近报告">↻</button>
+        </div>
+        <div id="recent-reports" class="recent-list"><p class="muted">正在读取…</p></div>
+      </section>
+
+      <footer class="side-footer">
+        <p>复刻自 <a href="https://github.com/langchain-ai/deep_research_from_scratch" target="_blank" rel="noopener">langchain-ai/deep_research_from_scratch</a></p>
+        <p>MIT License · 本地运行</p>
+      </footer>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-copy">
+          <p class="eyebrow">RESEARCH WORKBENCH</p>
+          <h2>从问题到有据可查的报告</h2>
+        </div>
+        <button id="connection-pill" type="button" class="status-pill is-connecting" title="点击重新连接">
+          <i aria-hidden="true"></i>
+          <span>连接中</span>
+        </button>
+      </header>
+
+      <section class="conversation" id="conversation" aria-label="研究会话">
+        <div class="conversation-inner">
+          <section id="empty-state" class="empty-state">
+            <div class="empty-orbit" aria-hidden="true">
+              <span class="orbit-ring ring-one"></span>
+              <span class="orbit-ring ring-two"></span>
+              <span class="orbit-core"></span>
+            </div>
+            <p class="empty-kicker">SCOPE · RESEARCH · WRITE</p>
+            <h1>把一个问题，变成一份<br><em>有迹可循</em>的深度报告。</h1>
+            <p class="empty-copy">
+              它先确认研究边界，再派出多个研究员并行检索、交叉验证，
+              最后把证据整理成一份带引用的报告。整个过程实时可见。
+            </p>
+
+            <div class="prompt-grid" id="suggestions">
+              <button type="button" class="prompt-card" data-prompt="比较 2026 年主流开源多智能体框架（LangGraph、AutoGen、CrewAI）的编排能力、生态成熟度与适用场景。">
+                <span class="prompt-index">01</span>
+                <span class="prompt-text">多智能体框架怎么选？比较 LangGraph、AutoGen 与 CrewAI</span>
+                <span class="prompt-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="prompt-card" data-prompt="调研 2026 年固态电池产业化进展：主流技术路线、成本曲线、关键企业布局与量产时间表。">
+                <span class="prompt-index">02</span>
+                <span class="prompt-text">固态电池走到哪一步了？技术路线、成本与量产时间表</span>
+                <span class="prompt-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="prompt-card" data-prompt="分析中国新能源汽车品牌进入欧洲市场的主要机会、政策壁垒与本地化挑战，并给出进入策略建议。">
+                <span class="prompt-index">03</span>
+                <span class="prompt-text">中国新能源汽车出海欧洲：机会、壁垒与本地化策略</span>
+                <span class="prompt-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="prompt-card" data-prompt="为一家深圳的 AI 应用创业公司做一份 2026 年 AI 编程助手市场调研，包括竞争格局、客户付费意愿与差异化切入点。">
+                <span class="prompt-index">04</span>
+                <span class="prompt-text">AI 编程助手红海：竞争格局、付费意愿与切入机会</span>
+                <span class="prompt-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <div class="method-row" aria-label="研究方法">
+              <div><span>01</span><p><strong>界定</strong>澄清目标与边界，生成研究简报</p></div>
+              <i aria-hidden="true">→</i>
+              <div><span>02</span><p><strong>并行研究</strong>多个研究员独立检索与反思</p></div>
+              <i aria-hidden="true">→</i>
+              <div><span>03</span><p><strong>综合</strong>压缩发现，撰写带来源的报告</p></div>
+            </div>
+          </section>
+
+          <div id="message-stream" class="message-stream" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <button id="scroll-latest" type="button" class="scroll-latest hidden" aria-label="回到最新进展" title="回到最新进展">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 5v14m0 0 5-5m-5 5-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>回到最新</span>
+      </button>
+
+      <div class="composer-wrap">
+        <form id="composer" class="composer" autocomplete="off">
+          <div class="composer-inner">
+            <textarea id="query-input" rows="1" maxlength="8000" placeholder="输入你想研究的问题…" aria-label="研究问题"></textarea>
+            <button id="stop-button" type="button" class="stop-button hidden" aria-label="停止研究" title="停止研究（Esc）">
+              <span class="stop-square" aria-hidden="true"></span>
+            </button>
+            <button id="send-button" type="submit" class="send-button" aria-label="开始研究" title="开始研究">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h13M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="composer-meta">
+            <span id="composer-note">正在连接研究服务…</span>
+            <span id="char-count">0 / 8000</span>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <div id="report-modal" class="report-modal hidden" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="report-modal-backdrop" data-close-modal></div>
+    <section class="report-modal-panel" role="document">
+      <header class="report-modal-head">
+        <div class="report-heading">
+          <p class="report-kicker">SAVED REPORT</p>
+          <h2 id="report-modal-title" class="report-title">历史研究报告</h2>
+        </div>
+        <div class="report-actions">
+          <button id="modal-copy-button" type="button" class="report-button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7"/></svg>
+            <span>复制</span>
+          </button>
+          <button id="modal-download-button" type="button" class="report-button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>下载 .md</span>
+          </button>
+          <button id="modal-close-button" type="button" class="modal-close-button" aria-label="关闭报告" title="关闭（Esc）">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div class="report-modal-scroll" id="report-modal-scroll">
+        <div id="report-modal-meta" class="report-meta"></div>
+        <div id="report-modal-body" class="report-prose"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/vendor/marked.min.js" defer></script>
+  <script src="/static/vendor/purify.min.js" defer></script>
+  <script src="/static/app.js?v=0.3.0" defer></script>
+</body>
+</html>
