@@ -1,8 +1,8 @@
-# 🧱 Deep Research From Scratch · 复刻版
+# 🧱 Deep Research From Scratch 
 
 > 把一个问题，变成一份有迹可循的深度研究报告。
 >
-> 本项目复刻自 [langchain-ai/deep_research_from_scratch](https://github.com/langchain-ai/deep_research_from_scratch)，保留其「范围澄清 → 多智能体并行研究 → 报告撰写」的全部核心思想、提示词、状态设计与 5 个教程 Notebook，并补上了一份可日常使用的本地工作台：**模型可配置、搜索免密可用、CLI + Web UI、报告落盘、Windows 可用、带离线测试**。
+> 本项目参考 [langchain-ai/deep_research_from_scratch](https://github.com/langchain-ai/deep_research_from_scratch)，保留其「范围澄清 → 多智能体并行研究 → 报告撰写」的全部核心思想、提示词、状态设计与 5 个教程 Notebook，并补上了一份可日常使用的本地工作台：**模型可配置、搜索免密可用、CLI + Web UI、报告落盘、Windows 可用、带离线测试**。
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.11--3.13-1f4d3c?style=flat-square">
@@ -381,12 +381,6 @@ reports/
 | 新增 CLI / Web 工作台 / 报告落盘 | 让复刻版成为可日常使用的工具，而不只是教程 |
 | 处理 Windows 下的 `npx` | MCP filesystem server 在 Windows 上需要 `npx.cmd` |
 
-### 没有做的事情
-
-- 没有重新导出、重跑上游 Notebook 中的 **LangSmith trace / eval 结果**；那些单元格保留为原始教程内容，并按上游实际文件随附。
-- 不提供托管的云端服务、多用户鉴权或分布式存储。
-- 不同供应商对搜索结果、结构化输出的支持程度不同；本项目通过可配置项与 fallback 降低差异，但不保证每个模型都表现一致。
-
 ---
 
 ## 项目结构
@@ -494,7 +488,7 @@ uv run --extra dev pytest
 
 - 上游仓库：[langchain-ai/deep_research_from_scratch](https://github.com/langchain-ai/deep_research_from_scratch)
 - 上游许可：MIT（见 [LICENSE](LICENSE)，Copyright (c) 2026 LangChain, Inc.）
-- 本复刻版新增：模型配置、搜索 fallback、CLI、Web 工作台、报告存储、离线测试与 Windows 兼容修复。
+- 本版新增：模型配置、搜索 fallback、CLI、Web 工作台、报告存储、离线测试与 Windows 兼容修复。
 - 前端 vendored 的 [marked](https://github.com/markedjs/marked) 与 [DOMPurify](https://github.com/cure53/DOMPurify) 许可位于 `src/deep_research_from_scratch/static/vendor/`。
 
-如果这个复刻版对你有帮助，欢迎继续修改提示词、加入你自己的工具与模型；上游项目是理解 Agent 编排非常好的材料，本项目则希望让你少花时间在接线和配置上，把时间用在研究本身。
+如果这个对你有帮助，欢迎继续修改提示词、加入你自己的工具与模型；上游项目是理解 Agent 编排非常好的材料，本项目则希望让你少花时间在接线和配置上，把时间用在研究本身。
